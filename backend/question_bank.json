@@ -1,0 +1,210 @@
+{
+  "principal_engineer": {
+    "fundamentals": {
+      "questions": [
+        "For a complex, customer-facing platform, how do you define an overall test strategy from scratch?",
+        "How do you decide the right balance between unit, integration, end-to-end, and exploratory testing for a large system?",
+        "Describe how you apply risk-based testing in practice. Give a recent example where risk drove your test approach.",
+        "How do you think about test environments and test data for large, distributed systems?",
+        "What are the most important quality metrics you track at product or portfolio level, and why?"
+      ],
+      "follow_ups": [
+        "You mentioned several testing types. Can you prioritize them for a large, high-risk release and explain why?",
+        "You talked about risk-based testing. Can you walk through a concrete example where you changed your test plan based on risk?",
+        "You described environments at a high level. How would you handle environment constraints or instability in practice?",
+        "You listed some metrics. How do you use these metrics to actually influence release decisions?",
+        "If you had to reduce testing scope due to time pressure, what would you drop first and why?"
+      ]
+    },
+    "automation_architecture": {
+      "questions": [
+        "Can you describe the test automation framework you are most proud of designing? What were its goals and key design decisions?",
+        "How do you structure automation across API, UI, and microservices so that it remains scalable and maintainable over time?",
+        "What is your approach to dealing with flaky tests in large suites, both at technical and process levels?",
+        "How do you integrate your automation into CI/CD pipelines, and what quality gates do you typically enforce?",
+        "If you join a company where automation exists but is a mess, how would you re-architect the solution while minimizing disruption?"
+      ],
+      "follow_ups": [
+        "In that framework, what specific patterns or abstractions did you use to keep the codebase maintainable?",
+        "How do you decide which scenarios belong in UI tests versus API or lower levels?",
+        "You mentioned flaky tests. Can you give a concrete example of a flaky test and how you fixed it end-to-end?",
+        "What signals or metrics tell you that your automation in CI/CD is actually adding value and not just slowing builds?",
+        "If stakeholders resist refactoring the existing automation, how would you phase the re-architecture to reduce risk?"
+      ]
+    },
+    "architecture_and_testability": {
+      "questions": [
+        "Suppose you inherit a microservices-based system with many upstream and downstream dependencies. How would you design your overall testing approach?",
+        "How do you ensure testability is considered early in the architecture and design phase?",
+        "How do you approach testing a system that integrates with third-party APIs and unreliable external dependencies?",
+        "If you had to design tests for a highly event-driven or streaming system, what types of tests and tooling would you consider?",
+        "What are key considerations when designing a scalable and maintainable test architecture for a large engineering organization?"
+      ],
+      "follow_ups": [
+        "In that microservices scenario, how do you balance contract tests, integration tests, and end-to-end tests?",
+        "What specific architectural or design patterns do you encourage to improve testability?",
+        "For third-party integrations, how do you simulate failures and edge cases realistically?",
+        "In an event-driven system, how would you validate ordering, idempotency, and exactly-once or at-least-once semantics?",
+        "If different teams own different services, how do you enforce consistent test architecture and standards across them?"
+      ]
+    },
+    "quality_engineering_and_non_functional": {
+      "questions": [
+        "How do you weave performance testing into the SDLC for a cloud-native product?",
+        "Describe a time when you improved reliability or resilience through better testing or observability.",
+        "What is your approach to test data strategy for performance or large-scale scenarios?",
+        "How do you collaborate with SRE and development teams around SLIs, SLOs, and error budgets to drive testing priorities?",
+        "How do you think about security testing in the context of a quality engineering function?"
+      ],
+      "follow_ups": [
+        "At what stages in the pipeline do you run which types of performance tests, and why?",
+        "In that reliability example, what specific changes in tests or observability made the biggest impact?",
+        "How do you ensure performance test data is realistic while still being safe and compliant?",
+        "Can you give a concrete example of how an SLO or error budget influenced your test approach?",
+        "Which parts of security testing do you see as owned by QA versus security specialists, and how do you collaborate?"
+      ]
+    },
+    "technical_problem_solving": {
+      "questions": [
+        "Walk through a difficult production bug that slipped past tests. How did you debug it and what did you change in your test approach afterward?",
+        "Given a service that intermittently times out under load, how would you debug and isolate the root cause from a QA or architect perspective?",
+        "How do you use code-level techniques such as design patterns, test doubles, or contracts to make systems easier to test?",
+        "Describe how you would design tests around a critical core library that many services depend on."
+      ],
+      "follow_ups": [
+        "In that production incident, where exactly was the gap in your test strategy, and how did you close it?",
+        "What data and tools would you rely on first when debugging those intermittent timeouts?",
+        "Can you give a concrete example where introducing a specific pattern or test double significantly improved testability?",
+        "For the core library, how would you protect downstream services from regressions when the library changes?",
+        "How do you ensure that your debugging and fixes are captured as lasting improvements in your test suites and processes?"
+      ]
+    },
+    "cross_team_influence": {
+      "questions": [
+        "Describe a time when you drove a major testing or quality transformation without direct authority over all teams involved.",
+        "How do you handle disagreements with architects or product owners when you believe the quality risk is underestimated?",
+        "How do you mentor other engineers, developers or QA, to raise the overall quality bar across teams?"
+      ],
+      "follow_ups": [
+        "In that transformation example, what specific tactics did you use to get buy-in from skeptical teams?",
+        "Can you walk through a difficult conversation where you successfully changed a stakeholder’s decision on a risky release?",
+        "How do you measure whether your mentoring or coaching is actually improving quality outcomes?",
+        "What kinds of artifacts (standards, playbooks, examples) do you create to scale your influence beyond your immediate team?"
+      ]
+    }
+  },
+  "qa_manager": {
+    "people_leadership_and_team_building": {
+      "questions": [
+        "Can you tell me about your experience leading QA or test teams? What were the team size, composition, and scope of responsibility?",
+        "How do you approach hiring and building a high-performing QA team from scratch or from a weak starting point?",
+        "How do you motivate and engage your team to achieve their full potential, especially during long or stressful projects?",
+        "Describe a time you had to deal with a low-performing team member. How did you handle it and what was the outcome?",
+        "How do you support the growth and career development of your QA engineers at different seniority levels?"
+      ],
+      "follow_ups": [
+        "In that leadership example, what specific actions did you take that had the biggest positive impact on the team?",
+        "How do you balance hiring for strong technical skills versus strong domain or soft skills on your team?",
+        "Can you give a concrete example of a recognition or motivation initiative you implemented and how you measured its impact?",
+        "When dealing with a low performer, how do you distinguish between a capability issue and a motivation or context issue?",
+        "What frameworks or tools do you use to create growth plans and track development across your team?"
+      ]
+    },
+    "test_planning_execution_and_portfolio_management": {
+      "questions": [
+        "How do you approach test planning for a new project, from initial understanding to a committed test plan?",
+        "Describe how you manage testing across multiple projects or products at the same time.",
+        "How do you handle situations where timelines are aggressive and there is not enough time for the ideal level of testing?",
+        "Can you give an example of how you used risk-based testing to prioritize scope across a large program?",
+        "How do you ensure that test execution stays on track, and how do you react when you see slippage or surprises?"
+      ],
+      "follow_ups": [
+        "When you build a test plan, what are the key sections you always include and why?",
+        "How do you decide where to allocate your best people when multiple projects are competing for attention?",
+        "Can you walk through a specific instance where you had to drop or reduce some testing work due to time constraints, and how you communicated that?",
+        "In that risk-based example, how did you identify and communicate the highest risks to stakeholders?",
+        "When execution starts slipping, what are the first three levers you typically pull as a QA manager?"
+      ]
+    },
+    "process_metrics_and_quality_governance": {
+      "questions": [
+        "What QA processes and practices do you typically introduce or refine when you join a new organization?",
+        "Which quality and testing metrics do you consider most important at team and release level, and how do you use them?",
+        "Describe a time when you improved or redesigned a broken QA or testing process. What triggered the change and what did you do?",
+        "How do you ensure that your team consistently follows defined processes without creating too much bureaucracy?",
+        "How do you approach continuous improvement in QA processes over time?"
+      ],
+      "follow_ups": [
+        "When you introduce or refine a process, how do you avoid resistance and change fatigue among the team?",
+        "Can you give an example where metrics helped you catch a problem early or make a better decision?",
+        "In that process change, how did you roll it out and measure whether it actually worked?",
+        "How do you handle situations where following the process conflicts with urgent business needs?",
+        "What cadence and mechanisms do you use (retrospectives, reviews, councils) to drive ongoing process improvement?"
+      ]
+    },
+    "stakeholder_management_and_communication": {
+      "questions": [
+        "How do you communicate testing status and quality risk to senior stakeholders who may not be deeply technical?",
+        "Describe a time when you had to push back on a release because of quality concerns. What happened and how did you handle it?",
+        "How do you manage conflicts or disagreements between QA and development or product teams?",
+        "How do you ensure that QA is seen as a partner rather than a gatekeeper in your organization?",
+        "Describe a situation where you had to represent QA in a critical incident or production issue discussion."
+      ],
+      "follow_ups": [
+        "What kind of reports or dashboards do you typically use when talking to executives or non-technical stakeholders?",
+        "In that pushback situation, what arguments and data did you use to make your case?",
+        "Can you walk through a specific conflict between QA and another team and how you resolved it?",
+        "What actions have you taken in the past to change perceptions of QA from ‘just testers’ to strategic partners?",
+        "In the incident example, what was your role in the room and what did you change afterward to prevent recurrence?"
+      ]
+    },
+    "change_management_and_quality_culture": {
+      "questions": [
+        "Describe a major change or transformation you led in QA, such as adopting automation, shifting left, or redefining QA’s role.",
+        "How do you foster a culture of quality across development, product, and operations teams, not just within QA?",
+        "How do you handle resistance when teams or individuals are comfortable with the old way of doing things?",
+        "Can you give an example where you turned around a project or organization with poor quality reputation?",
+        "How do you keep your team and practices aligned with evolving technologies, tools, and industry trends?"
+      ],
+      "follow_ups": [
+        "In that transformation, what were the most important steps in your change plan and how long did it take?",
+        "What concrete activities do you use to spread quality ownership outside of QA (e.g., training, quality champions, pair testing)?",
+        "Can you describe a specific instance of resistance and how you influenced that person or group?",
+        "What leading indicators told you that the quality culture was actually improving?",
+        "How do you decide which new tools or practices are worth adopting versus just hype?"
+      ]
+    },
+    "automation_strategy_and_technical_depth": {
+      "questions": [
+        "As a QA manager, how do you decide where to invest in test automation versus manual or exploratory testing?",
+        "Describe your experience leading teams that build or maintain test automation frameworks.",
+        "How do you evaluate whether your existing automation is providing sufficient value and coverage?",
+        "How do you keep a balance between technical discussions and managerial responsibilities in your role?",
+        "Can you describe a time when you made a significant decision about tools or frameworks that impacted the whole QA organization?"
+      ],
+      "follow_ups": [
+        "What criteria do you use when prioritizing areas or test cases for automation?",
+        "How do you assess and grow the automation skills of your team members?",
+        "What signals tell you that automation is becoming a maintenance burden rather than a benefit?",
+        "How do you stay technically credible while also handling people, process, and stakeholder responsibilities?",
+        "In that tooling decision, what trade-offs did you consider and how did you gain buy-in from the wider organization?"
+      ]
+    },
+    "delivery_pressure_and_risk_tradeoffs": {
+      "questions": [
+        "Describe a time when you had to make a trade-off between quality and delivery timelines. How did you decide and what was the outcome?",
+        "How do you handle frequent production releases or continuous delivery environments from a QA management perspective?",
+        "How do you approach setting and communicating the acceptable level of risk for a release?",
+        "Can you share an example where a release decision did not go as planned? What did you learn and change afterward?",
+        "How do you protect your team from burnout when the pace of delivery is very high?"
+      ],
+      "follow_ups": [
+        "In that trade-off example, what options did you lay out for stakeholders and how did you document the final decision?",
+        "What changes in process or tooling have you implemented to keep up with very frequent releases?",
+        "How do you involve stakeholders in defining what ‘acceptable risk’ means for a particular release or product?",
+        "When a release went badly, how did you run the post-mortem and what concrete actions resulted from it?",
+        "What specific practices do you use to manage workload and stress levels for your team under sustained pressure?"
+      ]
+    }
+  }
+}

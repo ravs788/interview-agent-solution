@@ -1,0 +1,13 @@
+Activity Log — Interview Agent
+
+Format:
+YYYY-MM-DDTHH:MM (local) | Area | Highlights
+
+2026-02-20T00:19 (Asia/Calcutta) | docs | Added architecture documentation with flow diagrams and key technical decision points (scoring, persistence, track support, voice extension).
+2026-02-20T00:23 (Asia/Calcutta) | dev | Scaffolded runnable MVP skeleton: FastAPI backend endpoints (/health, /start_session, /answer) and a static HTML/JS frontend for interactive testing.
+2026-02-20T00:23 (Asia/Calcutta) | dev | Verified backend endpoints respond with expected JSON via curl; documented local run commands.
+2026-02-20T00:32 (Asia/Calcutta) | dev | Implemented in-memory session state + bucket-based question selection from `backend/question_bank.json`; wired `/start_session` and `/answer` to return dynamic questions with heuristic scoring and deterministic micro-feedback.
+2026-02-20T00:53 (Asia/Calcutta) | dev | Fixed `backend/question_bank.json` structure; added QA Manager question bank, wired per-track bucket ordering, and added `/session_summary/{session_id}` endpoint for lightweight session summaries.
+2026-02-20T01:04 (Asia/Calcutta) | dev | Added SQLite persistence (`data/interview_agent.db`) so sessions/turns and `/session_summary/{session_id}` work across backend restarts.
+2026-02-20T01:09 (Asia/Calcutta) | dev | Added cross-platform start scripts for backend and frontend (`scripts/start-*.sh` and `scripts/start-*.bat`).
+2026-02-20T01:21 (Asia/Calcutta) | dev | Added frontend session persistence: store/resume `session_id` via localStorage and added “View summary” UI calling `/session_summary/{session_id}`.

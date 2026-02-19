@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Interview Agent (MVP)</title>
+    <style>
+      body {
+        font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial,
+          sans-serif;
+        max-width: 900px;
+        margin: 24px auto;
+        padding: 0 16px;
+      }
+      .row {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      select,
+      textarea,
+      button {
+        font: inherit;
+      }
+      textarea {
+        width: 100%;
+        min-height: 120px;
+      }
+      #log {
+        white-space: pre-wrap;
+        background: #f6f8fa;
+        border: 1px solid #d0d7de;
+        padding: 12px;
+        border-radius: 8px;
+      }
+      .muted {
+        color: #57606a;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Interview Agent (MVP)</h1>
+    <p class="muted">
+      Text-only skeleton UI. Backend must be running on
+      <code>http://127.0.0.1:8000</code>.
+    </p>
+
+    <div class="row">
+      <label>
+        Track:
+        <select id="track">
+          <option value="principal_engineer" selected>Principal Engineer</option>
+          <option value="qa_manager">QA Manager</option>
+        </select>
+      </label>
+      <button id="start">Start session</button>
+      <button id="resume" disabled>Resume session</button>
+      <button id="summary" disabled>View summary</button>
+      <button id="stop" disabled>Stop session</button>
+    </div>
+
+    <h2>Greeting</h2>
+    <div id="greeting" class="muted">—</div>
+
+    <h2>Session</h2>
+    <div id="session" class="muted">No active session.</div>
+
+    <h2>Question</h2>
+    <div id="question" class="muted">Click “Start session”.</div>
+
+    <h2>Your Answer</h2>
+    <textarea id="answer" placeholder="Type your answer..."></textarea>
+    <div class="row">
+      <button id="send" disabled>Send answer</button>
+      <span id="status" class="muted"></span>
+    </div>
+
+    <h2>Transcript</h2>
+    <div id="log"></div>
+
+    <script>
+      const API_BASE = "http://127.0.0.1:8000";
+
+      let sessionId = null;
+      let lastQuestion = null;
+
+      const el = (id) => document.getElementById(id);
+
+      function appendLog(text) {
+        el("log").textContent = (el("log").textContent + text + "\n").trimStart();
+      }
+
+      async function api(path, payload) {
+        const res = await fetch(`${API_BASE}${path}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) {
+          const body = await res.text();
+          throw new Error(`${res.status} ${res.statusText}: ${body}`);
+        }
+        return res.json();
+      }
+
+      const STORAGE_KEY = "interview_agent_session_id";
+
+      function setSessionId(id) {
+        sessionId = id;
+        if (id) {
+          localStorage.setItem(STORAGE_KEY, id);
+          el("session").textContent = `Active session: ${id}`;
+          el("resume").disabled = true;
+          el("summary").disabled = false;
+          el("stop").disabled = false;
+        } else {
+          localStorage.removeItem(STORAGE_KEY);
+          el("session").textContent = "No active session.";
+          el("resume").disabled = true;
+          el("summary").disabled = true;
+          el("stop").disabled = true;
+        }
+      }
+
+      function resetSessionUi() {
+        setSessionId(null);
+        lastQuestion = null;
+        el("question").textContent = "Click “Start session”.";
+        el("greeting").textContent = "—";
+        el("answer").value = "";
+        el("send").disabled = true;
+      }
+
+      function loadPersistedSession() {
+        const persisted = localStorage.getItem(STORAGE_KEY);
+        if (persisted) {
+          sessionId = persisted;
+          el("session").textContent = `Persisted session: ${persisted}`;
+          el("resume").disabled = false;
+          el("summary").disabled = false;
+          el("stop").disabled = false;
+        }
+      }
+
+      loadPersistedSession();
+
+      el("start").addEventListener("click", async () => {
+        try {
+          el("status").textContent = "Starting...";
+          el("send").disabled = true;
+          el("stop").disabled = true;
+
+          const track = el("track").value;
+          const data = await api("/start_session", { track });
+
+          setSessionId(data.session_id);
+          lastQuestion = data.question;
+
+          el("greeting").textContent = data.greeting || "—";
+          el("question").textContent = data.question;
+          appendLog(`SESSION: ${sessionId}`);
+          appendLog(`Greeting: ${data.greeting || ""}`);
+          appendLog(`Q: ${data.question}`);
+
+          el("send").disabled = false;
+          el("status").textContent = "Session started.";
+        } catch (err) {
+          el("status").textContent = `Error: ${err.message}`;
+        }
+      });
+
+      el("resume").addEventListener("click", async () => {
+        if (!sessionId) return;
+        try {
+          el("status").textContent = "Resuming...";
+          const data = await fetch(`${API_BASE}/session_summary/${sessionId}`);
+          if (!data.ok) {
+            const body = await data.text();
+            throw new Error(`${data.status} ${data.statusText}: ${body}`);
+          }
+          appendLog(`Resumed session: ${sessionId}`);
+          el("status").textContent = "Session resumed.";
+          el("send").disabled = false;
+          el("resume").disabled = true;
+        } catch (err) {
+          el("status").textContent = `Error: ${err.message}`;
+        }
+      });
+
+      el("summary").addEventListener("click", async () => {
+        if (!sessionId) return;
+        try {
+          el("status").textContent = "Loading summary...";
+          const res = await fetch(`${API_BASE}/session_summary/${sessionId}`);
+          if (!res.ok) {
+            const body = await res.text();
+            throw new Error(`${res.status} ${res.statusText}: ${body}`);
+          }
+          const summary = await res.json();
+          appendLog(`Summary: turns=${summary.turns}, avg_score=${summary.avg_score}`);
+          appendLog(`Per-bucket: ${JSON.stringify(summary.per_bucket)}`);
+          appendLog(`Strengths: ${summary.strengths?.join(", ") || ""}`);
+          appendLog(`Improve: ${summary.improvement_areas?.join(", ") || ""}`);
+          appendLog("");
+          el("status").textContent = "Summary loaded.";
+        } catch (err) {
+          el("status").textContent = `Error: ${err.message}`;
+        }
+      });
+
+      el("stop").addEventListener("click", async () => {
+        if (!sessionId) return;
+        try {
+          el("status").textContent = "Stopping...";
+          el("send").disabled = true;
+          el("stop").disabled = true;
+
+          const data = await api("/stop_session", { session_id: sessionId });
+          appendLog(`Goodbye: ${data.goodbye || ""}`);
+          appendLog("----");
+          resetSessionUi();
+
+          el("status").textContent = "Session stopped.";
+        } catch (err) {
+          el("status").textContent = `Error: ${err.message}`;
+          el("stop").disabled = false;
+        }
+      });
+
+      el("send").addEventListener("click", async () => {
+        const answer = el("answer").value.trim();
+        if (!answer) return;
+
+        try {
+          el("status").textContent = "Sending...";
+          el("send").disabled = true;
+
+          appendLog(`A: ${answer}`);
+
+          const data = await api("/answer", { session_id: sessionId, answer });
+
+          appendLog(`Feedback: ${data.feedback}`);
+          appendLog(`Score: ${data.score} | Bucket: ${data.bucket}`);
+          appendLog(`Q: ${data.question}`);
+          appendLog("");
+
+          lastQuestion = data.question;
+          el("question").textContent = data.question;
+          el("answer").value = "";
+
+          el("send").disabled = false;
+          el("status").textContent = "Ready.";
+        } catch (err) {
+          el("status").textContent = `Error: ${err.message}`;
+          el("send").disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
