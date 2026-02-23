@@ -11,3 +11,8 @@ YYYY-MM-DDTHH:MM (local) | Area | Highlights
 2026-02-20T01:04 (Asia/Calcutta) | dev | Added SQLite persistence (`data/interview_agent.db`) so sessions/turns and `/session_summary/{session_id}` work across backend restarts.
 2026-02-20T01:09 (Asia/Calcutta) | dev | Added cross-platform start scripts for backend and frontend (`scripts/start-*.sh` and `scripts/start-*.bat`).
 2026-02-20T01:21 (Asia/Calcutta) | dev | Added frontend session persistence: store/resume `session_id` via localStorage and added “View summary” UI calling `/session_summary/{session_id}`.
+2026-02-20T01:42 (Asia/Calcutta) | dev | Added pytest-based test suite (interviewer bucket progression, SQLite store, session summary); all tests passing.
+2026-02-20T01:45 (Asia/Calcutta) | dev | Added code coverage tooling (`coverage`) and script `scripts/coverage.sh` which generates `docs/coverage.txt` and `htmlcov/` report.
+2026-02-24T01:23 (Asia/Calcutta) | dev | Integrated LLM capabilities via Ollama: added `llm_client.py` for Ollama client wrapper, `llm_interviewer.py` for adaptive follow-up generation, and `llm_scoring.py` for LLM-based answer scoring.
+2026-02-24T01:23 (Asia/Calcutta) | dev | Added track-specific prompts in `backend/prompts/` for principal_engineer, qa_manager roles and scoring rubric system.
+2026-02-24T01:23 (Asia/Calcutta) | docs | Updated activity log to reflect current LLM integration status and recent development efforts.

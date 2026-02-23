@@ -5,6 +5,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from backend.interviewer_logic import Interviewer
+from backend.llm_interviewer import LlmFollowUpGenerator
+from backend.llm_scoring import LlmScorer
 from backend.question_bank import QuestionBank
 from backend.scoring import heuristic_score, micro_feedback
 from backend.session_state import InMemorySessionStore
@@ -69,6 +71,9 @@ class AnswerResponse(BaseModel):
     score: int
     feedback: str
     question: str
+    strengths: list[str] = []
+    improvements: list[str] = []
+    rubric_notes: str = ""
 
 
 class StopSessionRequest(BaseModel):
@@ -139,8 +144,28 @@ def answer(req: AnswerRequest) -> AnswerResponse:
     # Score + feedback for the *previous* answer
     last_bucket = session.current_bucket
     last_question = session.last_question or ""
-    score = heuristic_score(req.answer)
-    feedback = micro_feedback(req.answer)
+
+    strengths: list[str] = []
+    improvements: list[str] = []
+    rubric_notes = ""
+
+    # Prefer LLM scoring; fall back to deterministic heuristic scoring.
+    try:
+        llm_scorer = LlmScorer()
+        s = llm_scorer.score(
+            track=session.track,
+            bucket=last_bucket,
+            question=last_question,
+            answer=req.answer,
+        )
+        score = s["score"]
+        strengths = s["strengths"]
+        improvements = s["improvements"]
+        rubric_notes = s["rubric_notes"]
+        feedback = " ".join(f"- {b}" for b in s["feedback"])
+    except Exception:
+        score = heuristic_score(req.answer)
+        feedback = micro_feedback(req.answer)
 
     # Persist turn
     STORE.append_turn(
@@ -152,16 +177,12 @@ def answer(req: AnswerRequest) -> AnswerResponse:
         feedback=feedback,
     )
 
-    # Update asked counter for bucket progression
-    if score >= 4 and session.asked_in_bucket >= 2:
-        # interviewer will advance bucket
-        pass
-
     bucket_order = BUCKET_ORDERS.get(session.track)
     if not bucket_order:
         raise HTTPException(status_code=400, detail=f"Unknown track: {session.track}")
     interviewer = Interviewer(bank=BANK, bucket_order=bucket_order)
 
+    # Decide the next bucket using existing deterministic progression rules.
     next_q = interviewer.choose_next_question(session=session, track=session.track, last_score=score)
 
     # Update session bucket & counts
@@ -169,16 +190,34 @@ def answer(req: AnswerRequest) -> AnswerResponse:
         session.current_bucket = next_q.bucket
         session.asked_in_bucket = 0
 
-    session.last_question = next_q.question
-    session.asked_questions.add(next_q.question)
+    # Use LLM to generate an adaptive follow-up question.
+    # If Ollama isn't available / fails, fall back to question bank selection.
+    generated_question = next_q.question
+    try:
+        llm = LlmFollowUpGenerator()
+        generated_question = llm.next_question(
+            track=session.track,
+            last_question=last_question,
+            last_answer=req.answer,
+            bucket=session.current_bucket,
+        )
+    except Exception:
+        generated_question = next_q.question
+
+    session.last_question = generated_question
+    session.asked_questions.add(generated_question)
     session.asked_in_bucket += 1
+    STORE.save_session(session)
 
     return AnswerResponse(
         session_id=session.session_id,
         bucket=last_bucket,
         score=score,
         feedback=feedback,
-        question=next_q.question,
+        question=generated_question,
+        strengths=strengths,
+        improvements=improvements,
+        rubric_notes=rubric_notes,
     )
 
 

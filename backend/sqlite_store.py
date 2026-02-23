@@ -181,6 +181,10 @@ class SqliteSessionStore:
                 (session_id, turn_id, ts, bucket, question, answer, score, feedback),
             )
 
+        # Keep asked-question de-dup logic working across requests by persisting last_question.
+        session.last_question = question
+        self.save_session(session)
+
         return turn
 
     def delete(self, session_id: str) -> None:
