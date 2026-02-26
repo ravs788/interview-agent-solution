@@ -16,3 +16,6 @@ YYYY-MM-DDTHH:MM (local) | Area | Highlights
 2026-02-24T01:23 (Asia/Calcutta) | dev | Integrated LLM capabilities via Ollama: added `llm_client.py` for Ollama client wrapper, `llm_interviewer.py` for adaptive follow-up generation, and `llm_scoring.py` for LLM-based answer scoring.
 2026-02-24T01:23 (Asia/Calcutta) | dev | Added track-specific prompts in `backend/prompts/` for principal_engineer, qa_manager roles and scoring rubric system.
 2026-02-24T01:23 (Asia/Calcutta) | docs | Updated activity log to reflect current LLM integration status and recent development efforts.
+2026-02-27T00:59 (Asia/Calcutta) | dev | Added configuration management: created `backend/config.py` to load settings from environment variables, added `.env.example` template for easy setup.
+2026-02-27T00:59 (Asia/Calcutta) | dev | Refactored LLM components (`llm_interviewer.py`, `llm_scoring.py`) to use centralized config instead of hardcoded values.
+2026-02-27T00:59 (Asia/Calcutta) | docs | Created comprehensive `SETUP.md` guide with installation steps, Ollama configuration, troubleshooting, and development guidelines.
