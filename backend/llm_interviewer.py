@@ -1,17 +1,9 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
 from pathlib import Path
 
+from backend.config import config
 from backend.llm_client import LlmConfig, OllamaClient
-
-
-@dataclass(frozen=True)
-class LlmFollowUpConfig:
-    """Config for generating follow-up questions via Ollama."""
-
-    base_url: str = "http://localhost:11434"
-    model: str = "mistral"
 
 
 def _load_prompt(track: str) -> str:
@@ -32,14 +24,8 @@ class LlmFollowUpGenerator:
     - uses strict JSON output from the model
     """
 
-    def __init__(self, cfg: LlmFollowUpConfig = LlmFollowUpConfig()) -> None:
-        self._cfg = cfg
-        self._client = OllamaClient(
-            LlmConfig(
-                base_url=cfg.base_url,
-                model=cfg.model,
-            )
-        )
+    def __init__(self) -> None:
+        self._client = OllamaClient(config.llm)
 
     def next_question(self, *, track: str, last_question: str, last_answer: str, bucket: str) -> str:
         system = _load_prompt(track)

@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, TypedDict
 
-from backend.llm_client import LlmConfig, OllamaClient
+from backend.config import config
+from backend.llm_client import OllamaClient
 
 
 class LlmScoreResult(TypedDict):
@@ -16,21 +16,14 @@ class LlmScoreResult(TypedDict):
     rubric_notes: str
 
 
-@dataclass(frozen=True)
-class LlmScoringConfig:
-    base_url: str = "http://localhost:11434"
-    model: str = "mistral"
-
-
 class LlmScorer:
     """Scores an answer using an LLM and returns structured feedback.
 
     If the model output is malformed, callers should fall back to heuristic scoring.
     """
 
-    def __init__(self, cfg: LlmScoringConfig = LlmScoringConfig()) -> None:
-        self._cfg = cfg
-        self._client = OllamaClient(LlmConfig(base_url=cfg.base_url, model=cfg.model))
+    def __init__(self) -> None:
+        self._client = OllamaClient(config.llm)
 
     def score(
         self,
